@@ -905,4 +905,47 @@ input[type=checkbox]:checked::after{opacity:1}
 })();
 </script>
 
+<style id="t-collapse">
+.tside .trow{display:none}
+@media(min-width:1280px){
+  .tside .trow{display:flex;align-items:center;justify-content:space-between;margin:0 0 2px}
+  .tside .trow .lab{margin:6px 10px}
+  .tside button.tcol{width:30px;min-height:30px;height:30px;padding:0;justify-content:center;border-radius:8px;color:#6b665c;flex:none}
+  .tside button.tcol svg{width:17px;height:17px;transition:transform .15s}
+  body.tmini{padding-left:68px}
+  body.tmini .tside{width:68px;padding:20px 10px 16px;overflow:visible;align-items:stretch}
+  body.tmini .tside .flmark{margin:0 0 14px;padding:0 0 14px;justify-content:center}
+  body.tmini .tside .flmark .fln{font-size:0}
+  body.tmini .tside .flmark .fln::before{margin:0;width:11px;height:11px}
+  body.tmini .tside .flmark .flby,body.tmini .tside .flmark .fld,body.tmini .tside .lab,body.tmini .tside .shop>span{display:none}
+  body.tmini .tside .trow{justify-content:center;margin-bottom:6px}
+  body.tmini .tside button.tcol svg{transform:rotate(180deg)}
+  body.tmini .tside button{justify-content:center;padding:11px 0;position:relative}
+  body.tmini .tside button>span:not(.n){display:none}
+  body.tmini .tside button .n{position:absolute;top:2px;right:0;margin:0;font-size:10px;padding:2px 5px;line-height:1.2}
+  body.tmini .tside .shop{justify-content:center;padding:14px 0 0}
+}
+</style>
+<script>
+(function(){
+  var KEY='juniper-demo-menu1', side=document.querySelector('.tside'); if(!side)return;
+  var lab=side.querySelector('.lab'), row=document.createElement('div'); row.className='trow';
+  lab.parentNode.insertBefore(row,lab); row.appendChild(lab);
+  var b=document.createElement('button'); b.type='button'; b.className='tcol';
+  b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>';
+  row.appendChild(b);
+  var items=[].slice.call(side.querySelectorAll('button:not(.tcol)'));
+  function set(mini,save){
+    document.body.classList.toggle('tmini',mini);
+    b.setAttribute('aria-expanded',String(!mini)); b.setAttribute('aria-label',mini?'Open the menu':'Collapse the menu'); b.title=mini?'Open the menu':'Collapse the menu';
+    items.forEach(function(x){var t=x.querySelector('span').textContent; if(mini){x.title=t;x.setAttribute('aria-label',t)}else{x.removeAttribute('title');x.removeAttribute('aria-label')}});
+    if(save){try{localStorage.setItem(KEY,mini?'1':'0')}catch(e){}}
+    window.dispatchEvent(new Event('resize')); setTimeout(function(){window.dispatchEvent(new Event('resize'))},200);
+  }
+  var saved='0'; try{saved=localStorage.getItem(KEY)||'0'}catch(e){}
+  set(saved==='1',false);
+  b.addEventListener('click',function(){set(!document.body.classList.contains('tmini'),true)});
+})();
+</script>
+
 </body></html>
