@@ -587,6 +587,7 @@ rows('bills',[['Marlowe invoice #4471','$1,860 · Net 30','Jan 12','soon'],['Sug
 rows('promos',[['Alder & Finch: free heart display with 24+','','Jan 12','soon'],['Tamarack: 5% off orders placed in January','','Jan 31',''],['Sugar Maple: free freight on $500+','','Fri','soon'],['Marlowe: 10% off winter clearance','','Jan 19',''],['Pippa & Rye: spring prebook closes','','Fri','soon'],['Hearth & Hollow: early-order discount','','Jan 22','']]);
 rows('holds',[['Mr. Okafor: 2 linen tea towel sets on hold','Calling Monday','Mon','soon'],['Special order: 6 felt hearts for a wedding','Due from Alder & Finch','Jan 20',''],['Mrs. Chen: holding the oatmeal wool throw','Paid deposit','Tue','soon'],['Special order: grey wool throw','Arrives Jan 14, call Mrs. Lee at 555-0142','Jan 14',''],['Engraved cutting board for the Patels','','Jan 16','']]);
 rows('todos',[['Set up the winter sale table','','Today','soon'],['Order more gift cards','Down to 20','Tomorrow','soon'],['Plan the Valentine’s window','','Tomorrow','soon'],['Spring prebook closes','From your Pippa & Rye rep’s email','Fri','soon'],['Post the winter sale on Instagram','','Tue','soon'],['Order Valentine’s bags and tissue','','Tue',''],['Post winter hours','','Wed',''],['Mark down leftover Christmas stock','','Fri',''],['Finish the year-end count','','Sat',''],['Toronto gift show','From your calendar','Jan 24','']]);
+SEED.holds.forEach(r=>{if(/^(Mr\. Okafor|Mrs\. Chen)/.test(r.t))r.ask=1});
 SEED.todos.unshift({t:'Answer Megan',s:'Are you open today, and until when?',c:'Today',cls:'soon',ask:1},{t:'Answer Mr. Doyle',s:'Can I return a throw without the receipt? Coming in Monday',c:'Tomorrow',cls:'soon',ask:1});
 SEED.todos.push({t:'Unbox the Sugar Maple order with damaged open on your phone',s:'',c:'On arrival',cls:'',link:1});
 
@@ -600,7 +601,7 @@ const label=(iso)=>{if(!iso)return {txt:'No date',days:9999};const [y,mo,d]=iso.
   return {txt:days===0?'Today':days===1?'Tomorrow':days>1&&days<7?WD[dt.getDay()]:MON[mo-1]+' '+d,days};};
 const place=(ul,li,days)=>{for(const o of ul.children){const c=o.querySelector('.chip');const od=c?chipDay(c.textContent):null;if(od!==null&&od>days){ul.insertBefore(li,o);return;}}ul.append(li);};
 Object.keys(SEED).forEach(id=>{const ds=SEED[id].map(r=>chipDay(r.c));if(id==='todos'||ds.every(d=>d!==null)){SEED[id]=SEED[id].map((r,i)=>[r,ds[i]===null?99999:ds[i],i]).sort((x,y)=>x[1]-y[1]||x[2]-y[2]).map(x=>x[0]);}});
-const LKEY='juniper-demo-lists14';
+const LKEY='juniper-demo-lists15';
 const LISTS=(()=>{try{const s=JSON.parse(localStorage.getItem(LKEY)||'null');if(s&&typeof s==='object')return Object.assign({},SEED,s);}catch(e){}return JSON.parse(JSON.stringify(SEED));})();
 const saveLists=()=>{try{localStorage.setItem(LKEY,JSON.stringify(LISTS))}catch(e){}updBills();if(window.drawCal)setTimeout(window.drawCal,0);};
 function updBills(){try{let a=0,b=0,n=0;(LISTS.bills||[]).filter(r=>!r.done).forEach(r=>{n++;const m=String(r.s+' '+r.t).match(/\$\s?([\d,]+(?:\.\d+)?)/),v=m?Number(m[1].replace(/,/g,'')):0,d=chipDay(r.c);if(d==null||d<=30)b+=v;if(d!=null&&d<=14)a+=v;});const f=x=>'$'+Math.round(x).toLocaleString('en-US');document.getElementById('b14').textContent=f(a);document.getElementById('b30').textContent=f(b);document.getElementById('bn').textContent=n;}catch(e){}}
