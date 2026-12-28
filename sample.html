@@ -295,6 +295,7 @@ body{background:#e2ddd5!important}.hero,.tint-today,.tint-money,.band{background
 .band.hero{padding-top:clamp(14px,2vw,24px)!important}
 @media(max-width:700px){.fljump .in{flex-wrap:wrap;gap:0 12px;padding:8px 0 4px}.fljump .links{gap:14px;width:100%}.fljump button{font-size:13px}}
 </style>
+<style id="t-notices">#c-notices{grid-column:1/-1;border:3px solid #234a3a!important;box-shadow:0 8px 22px -10px rgba(43,42,31,.16)!important}#c-notices h2 .ico{background:#234a3a!important;color:#fff!important}#c-notices .cnt{background:#234a3a!important;color:#fff!important}@media(min-width:1100px){#notices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:36px}#notices li:nth-child(-n+3){border-top:0}#notices li.more{grid-column:1/-1}}</style>
 <nav class="fljump" aria-label="Jump to a section"><div class="in">
   <p class="flmark" aria-label="First Look by damaged"><span class="fln">First Look</span><span class="flby">by</span><span class="fld">damaged</span></p>
   <div class="links"><button type="button" data-j="" class="on">Today</button><button type="button" data-j="To do">To do</button><button type="button" data-j="Daily sales">Sales</button><button type="button" data-j="Top sellers">Stock</button><button type="button" data-j="Holds">Orders</button><button type="button" data-j="Bills">Money</button><button type="button" data-j="Vendors and reps">Vendors</button></div>
@@ -354,6 +355,12 @@ window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimation
     <p class="hint">Deals and offers from your reps.</p>
     <ul class="rows" id="promos"></ul>
     <form class="addf" data-list="promos"><input placeholder="Add a deal" aria-label="Add a deal" id="promos-new"><input type="date" aria-label="End date" id="promos-when" class="when"><button type="submit">Add</button></form>
+  </article>
+
+<article class="card" id="c-notices">
+    <h2><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg><span>Good to know</span><span class="cnt" data-cnt="notices"></span></h2>
+    <p class="hint">Useful emails that don’t belong on another card.</p>
+    <ul class="rows" id="notices"></ul>
   </article>
 
   </div>
@@ -587,6 +594,7 @@ rows('bills',[['Marlowe invoice #4471','$1,860 · Net 30','Jan 12','soon'],['Sug
 rows('promos',[['Alder & Finch: free heart display with 24+','','Jan 12','soon'],['Tamarack: 5% off orders placed in January','','Jan 31',''],['Sugar Maple: free freight on $500+','','Fri','soon'],['Marlowe: 10% off winter clearance','','Jan 19',''],['Pippa & Rye: spring prebook closes','','Fri','soon'],['Hearth & Hollow: early-order discount','','Jan 22','']]);
 rows('holds',[['Mr. Okafor: 2 linen tea towel sets on hold','Calling Monday','Mon','soon'],['Special order: 6 felt hearts for a wedding','Due from Alder & Finch','Jan 20',''],['Mrs. Chen: holding the oatmeal wool throw','Paid deposit','Tue','soon'],['Special order: grey wool throw','Arrives Jan 14, call Mrs. Lee at 555-0142','Jan 14',''],['Engraved cutting board for the Patels','','Jan 16','']]);
 rows('todos',[['Set up the winter sale table','','Today','soon'],['Order more gift cards','Down to 20','Tomorrow','soon'],['Plan the Valentine’s window','','Tomorrow','soon'],['Spring prebook closes','From your Pippa & Rye rep’s email','Fri','soon'],['Post the winter sale on Instagram','','Tue','soon'],['Order Valentine’s bags and tissue','','Tue',''],['Post winter hours','','Wed',''],['Mark down leftover Christmas stock','','Fri',''],['Finish the year-end count','','Sat',''],['Toronto gift show','From your calendar','Jan 24','']]);
+SEED.notices=[{t:'Tamarack is away until Jan 18',s:'From your Tamarack rep’s email',c:'Until Jan 18',cls:'plain',mail:1},{t:'No street parking on Main St, Jan 13 to 15',s:'From the city',c:'Until Jan 15',cls:'plain',mail:1},{t:'Not sure about this one: “Re: Tuesday”',s:'Claude couldn’t tell who sent it. Have a look.',c:'',cls:'plain',mail:1}];
 SEED.holds.forEach(r=>{if(/^(Mr\. Okafor|Mrs\. Chen)/.test(r.t))r.ask=1});
 SEED.todos.unshift({t:'Answer Megan',s:'Are you open today, and until when?',c:'Today',cls:'soon',ask:1},{t:'Answer Mr. Doyle',s:'Can I return a throw without the receipt? Coming in Monday',c:'Tomorrow',cls:'soon',ask:1});
 SEED.todos.push({t:'Unbox the Sugar Maple order with damaged open on your phone',s:'',c:'On arrival',cls:'',link:1});
@@ -601,7 +609,7 @@ const label=(iso)=>{if(!iso)return {txt:'No date',days:9999};const [y,mo,d]=iso.
   return {txt:days===0?'Today':days===1?'Tomorrow':days>1&&days<7?WD[dt.getDay()]:MON[mo-1]+' '+d,days};};
 const place=(ul,li,days)=>{for(const o of ul.children){const c=o.querySelector('.chip');const od=c?chipDay(c.textContent):null;if(od!==null&&od>days){ul.insertBefore(li,o);return;}}ul.append(li);};
 Object.keys(SEED).forEach(id=>{const ds=SEED[id].map(r=>chipDay(r.c));if(id==='todos'||ds.every(d=>d!==null)){SEED[id]=SEED[id].map((r,i)=>[r,ds[i]===null?99999:ds[i],i]).sort((x,y)=>x[1]-y[1]||x[2]-y[2]).map(x=>x[0]);}});
-const LKEY='juniper-demo-lists15';
+const LKEY='juniper-demo-lists16';
 const LISTS=(()=>{try{const s=JSON.parse(localStorage.getItem(LKEY)||'null');if(s&&typeof s==='object')return Object.assign({},SEED,s);}catch(e){}return JSON.parse(JSON.stringify(SEED));})();
 const saveLists=()=>{try{localStorage.setItem(LKEY,JSON.stringify(LISTS))}catch(e){}updBills();if(window.drawCal)setTimeout(window.drawCal,0);};
 function updBills(){try{let a=0,b=0,n=0;(LISTS.bills||[]).filter(r=>!r.done).forEach(r=>{n++;const m=String(r.s+' '+r.t).match(/\$\s?([\d,]+(?:\.\d+)?)/),v=m?Number(m[1].replace(/,/g,'')):0,d=chipDay(r.c);if(d==null||d<=30)b+=v;if(d!=null&&d<=14)a+=v;});const f=x=>'$'+Math.round(x).toLocaleString('en-US');document.getElementById('b14').textContent=f(a);document.getElementById('b30').textContent=f(b);document.getElementById('bn').textContent=n;}catch(e){}}
@@ -636,7 +644,7 @@ function openPick(anchor,min,cb){document.querySelectorAll('.cdpop').forEach(x=>
 const drawList=(id,flash)=>{const ul=document.getElementById(id);if(!ul)return;
   ul.classList.toggle('badged',BADGED.has(id));
   const lim=id==='orders'?4:5,all=LISTS[id],cap=OPEN.has(id)?all.length:lim;
-  ul.innerHTML=all.slice(0,cap).map((r,i)=>`<li class="${r.done?'done':''}${i===flash?' just':''}${r.cls==='replied'&&!r.done?' replied':''}" data-i="${i}"><input type="checkbox" ${r.done?'checked':''} aria-label="Done">${BADGED.has(id)?`<span class="bdg" aria-hidden="true">${esc(initials(r.t))}</span>`:''}<span class="t"><span class="et" title="Tap to edit">${esc(r.t)}</span>${r.link?LINK:r.s?`<small>${esc(r.s)}</small>`:''}${r.q&&r.cls==='replied'&&!r.done?`<span class="rq">\u201c${esc(r.q)}\u201d</span><button type="button" class="ordb openem">Open email \u2197</button>`:''}${r.ask&&!r.done?`<button type="button" class="ordb openem rep">Reply \u2197</button>`:''}${id==='vendors'&&!r.done&&/^\d+ days$/.test(r.c)&&parseInt(r.c)>=5?`<button type="button" class="ordb openem fup">Follow up \u2197</button>`:''}${id==='orders'?track(r):''}</span><span class="chip ${chipCls(r)} cd" role="button" tabindex="0" title="Tap to change the date">${esc(r.c)}</span></li>`).join('');
+  ul.innerHTML=all.slice(0,cap).map((r,i)=>`<li class="${r.done?'done':''}${i===flash?' just':''}${r.cls==='replied'&&!r.done?' replied':''}" data-i="${i}"><input type="checkbox" ${r.done?'checked':''} aria-label="Done">${BADGED.has(id)?`<span class="bdg" aria-hidden="true">${esc(initials(r.t))}</span>`:''}<span class="t"><span class="et" title="Tap to edit">${esc(r.t)}</span>${r.link?LINK:r.s?`<small>${esc(r.s)}</small>`:''}${r.q&&r.cls==='replied'&&!r.done?`<span class="rq">\u201c${esc(r.q)}\u201d</span><button type="button" class="ordb openem">Open email \u2197</button>`:''}${r.mail&&!r.done?`<button type="button" class="ordb openem gtk">Open email \u2197</button>`:''}${r.ask&&!r.done?`<button type="button" class="ordb openem rep">Reply \u2197</button>`:''}${id==='vendors'&&!r.done&&/^\d+ days$/.test(r.c)&&parseInt(r.c)>=5?`<button type="button" class="ordb openem fup">Follow up \u2197</button>`:''}${id==='orders'?track(r):''}</span><span class="chip ${chipCls(r)} cd" role="button" tabindex="0" title="Tap to change the date"${r.c?'':' hidden'}>${esc(r.c)}</span></li>`).join('');
   if(all.length>lim)ul.insertAdjacentHTML('beforeend',`<li class="more"><button type="button">${OPEN.has(id)?'Show fewer':'Show all '+all.length}</button></li>`);
   const mb=ul.querySelector('.more button');if(mb)mb.addEventListener('click',()=>{OPEN.has(id)?OPEN.delete(id):OPEN.add(id);drawList(id);});
   ul.querySelectorAll('li[data-i]').forEach(li=>{const i=+li.dataset.i;
@@ -718,7 +726,7 @@ const drawV=()=>{const q=(document.getElementById('vsearch').value||'').toLowerC
  const f=el.querySelector('.vedit');if(f){f.querySelector('.ve-n').focus();f.addEventListener('submit',e=>{e.preventDefault();const v=VL[vEdit],n=f.querySelector('.ve-n').value.trim();if(!n)return;v.n=n;v.r=f.querySelector('.ve-r').value.trim();v.e=f.querySelector('.ve-e').value.trim();v.s=f.querySelector('.ve-s').value.trim();v.b=f.querySelector('.ve-b').value.trim();vEdit=null;vSave();drawV();});
   f.querySelector('.ve-del').addEventListener('click',()=>{VL.splice(vEdit,1);vEdit=null;vSave();drawV();});}
 };
-document.addEventListener('click',e=>{const b=e.target.closest('.openem');if(b)toast(b.classList.contains('rep')?'<b>In a real shop:</b> opens the customer\u2019s email so you can answer.':b.classList.contains('fup')?'<b>In a real shop:</b> opens an email to your rep, already written. You check it and send it.':'<b>In a real shop:</b> opens this reply in Gmail.');});
+document.addEventListener('click',e=>{const b=e.target.closest('.openem');if(b)toast(b.classList.contains('rep')?'<b>In a real shop:</b> opens the customer\u2019s email so you can answer.':b.classList.contains('gtk')?'<b>In a real shop:</b> opens the email.':b.classList.contains('fup')?'<b>In a real shop:</b> opens an email to your rep, already written. You check it and send it.':'<b>In a real shop:</b> opens this reply in Gmail.');});
 ['input','keyup','change','search'].forEach(ev=>document.getElementById('vsearch').addEventListener(ev,drawV));
 document.getElementById('vadd').addEventListener('submit',e=>{e.preventDefault();const n=document.getElementById('va-n').value.trim();if(!n)return;const r=document.getElementById('va-r').value.trim(),x=document.getElementById('va-e').value.trim(),st=document.getElementById('va-s').value.trim();
  VL.push({n,b:document.getElementById('va-b').value.trim(),r,e:x,s:st,l:''});vSave();['va-n','va-b','va-r','va-e','va-s'].forEach(i=>document.getElementById(i).value='');document.getElementById('vadd').hidden=true;document.getElementById('vaddt').hidden=false;drawV();toast(`${esc(n)} added.`);});
@@ -731,7 +739,7 @@ document.getElementById('sellers').innerHTML=sellers.map(s=>`<div class="r"><spa
 }
 updBills();
 
-{const TC=[[/^Deadlines/,'#f6e1d6','#a04a2c'],[/^To do/,'#e6eddc','#4f6b2f'],[/^Rep deals/,'#f6e3df','#9c4a44'],[/^Top sellers/,'#f7ecd2','#8a6516'],[/^Reorder/,'#f8ecd9','#94622a'],[/^Vendor follow/,'#ebeadb','#5b5a2e'],[/^Holds/,'#efe3da','#7a5040'],[/^Orders on/,'#e6eddc','#4f6b2f'],[/^Bills/,'#f6e1d6','#a04a2c'],[/^Open-to-buy/,'#f7ecd2','#8a6516'],[/^Dead stock/,'#ece8df','#6a6050'],[/^Vendors and reps/,'#ebeadb','#5b5a2e'],[/^Daily sales/,'#f6f2e6','#56653a'],[/^Sales by the hour/,'#f6f2e6','#56653a']];
+{const TC=[[/^Deadlines/,'#f6e1d6','#a04a2c'],[/^To do/,'#e6eddc','#4f6b2f'],[/^Rep deals/,'#f6e3df','#9c4a44'],[/^Top sellers/,'#f7ecd2','#8a6516'],[/^Reorder/,'#f8ecd9','#94622a'],[/^Vendor follow/,'#ebeadb','#5b5a2e'],[/^Good to know/,'#234a3a','#ffffff'],[/^Holds/,'#efe3da','#7a5040'],[/^Orders on/,'#e6eddc','#4f6b2f'],[/^Bills/,'#f6e1d6','#a04a2c'],[/^Open-to-buy/,'#f7ecd2','#8a6516'],[/^Dead stock/,'#ece8df','#6a6050'],[/^Vendors and reps/,'#ebeadb','#5b5a2e'],[/^Daily sales/,'#f6f2e6','#56653a'],[/^Sales by the hour/,'#f6f2e6','#56653a']];
 document.querySelectorAll('h2').forEach(h=>{const t=h.textContent.trim(),m=TC.find(x=>x[0].test(t));if(!m)return;const i=h.querySelector('.ico');if(i){i.classList.add('tile');i.style.background=m[1];i.style.stroke=m[2];}const c=h.querySelector('.cnt');if(c){c.style.background=m[1];c.style.color=m[2];}});}
 </script>
 <style id="darkblocks">
