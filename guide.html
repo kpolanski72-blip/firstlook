@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>First Look setup guide</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Manrope:wght@500;700;800&family=Rajdhani:wght@700&display=swap">
+<style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f6f1e8;color:#2b2a1f;font:500 18px/1.6 Manrope,system-ui,sans-serif}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+header{background:#234a3a;color:#f6f2e6;padding:28px 24px 44px}.w{max-width:820px;margin:0 auto}
+.mark{display:flex;align-items:baseline;gap:.4em;font-size:22px;color:inherit;text-decoration:none}.mark .dot{width:.5em;height:.5em;border-radius:50%;background:#c99a3a;align-self:center}.mark b{font-weight:800}.mark i{font-style:normal;color:#dfe6e2}.mark .d{font-family:Rajdhani,sans-serif;font-weight:700;font-size:1.2em}
+h1{font-family:Fraunces,Georgia,serif;font-weight:500;font-size:clamp(38px,6vw,60px);line-height:1.06;letter-spacing:-.02em;margin:44px 0 10px}.by{margin:0;color:#dfe6e2}
+nav{position:sticky;top:0;z-index:5;background:#f6f1e8;border-bottom:1px solid #ddd3c1}nav .w{display:flex;gap:20px;overflow-x:auto;padding:0 24px;max-width:868px;scrollbar-width:none}nav a{flex:none;padding:13px 0;font-size:15px;font-weight:700;color:#4a463d;text-decoration:none}nav a:hover{color:#234a3a;text-decoration:underline}
+main.w{max-width:868px}main{padding:32px 24px 80px}section{scroll-margin-top:60px}h2{scroll-margin-top:70px;font-size:clamp(24px,3vw,30px);line-height:1.2;font-weight:800;letter-spacing:-.01em;margin:0 0 16px;display:flex;gap:14px;align-items:center}
+h2 .n{flex:none;width:42px;height:42px;border-radius:50%;background:#234a3a;color:#fff;display:grid;place-items:center;font-size:20px}
+.step{background:#fff;border:1px solid #e4dbca;border-radius:16px;padding:28px 32px;margin:24px 0}.ref{margin:56px 0 0}.ref h2{border-top:2px solid #234a3a;padding-top:24px}
+p{margin:0 0 16px}ol,ul{margin:0 0 18px;padding-left:1.5em}li{margin:0 0 10px;padding-left:4px}li p{margin:0 0 10px}li>ul{margin-top:10px}b,strong{font-weight:800}
+a{color:#1f5a43;font-weight:700;text-underline-offset:3px}a:focus-visible,button:focus-visible{outline:3px solid #c99a3a;outline-offset:2px}
+.btn{display:inline-block;background:#234a3a;color:#fff;font-weight:800;text-decoration:none;padding:.75em 1.5em;border-radius:999px}.btn:hover{background:#1a392c}
+.say{display:flex;gap:16px;align-items:center;justify-content:space-between;background:#f7eed8;border-left:5px solid #c99a3a;border-radius:10px;padding:14px 16px;margin:10px 0 18px}.say p{margin:0;font-weight:700}
+.il{display:inline;background:#f7eed8;border-radius:6px;padding:3px 4px 3px 8px;font-weight:700;-webkit-box-decoration-break:clone;box-decoration-break:clone}.kw{font-weight:800}
+.cp{font:800 13px/1 Manrope,system-ui,sans-serif;color:#fff;background:#234a3a;border:0;border-radius:999px;padding:7px 12px;margin-left:8px;cursor:pointer;flex:none;min-width:60px}.cp:hover{background:#1a392c}.say .cp{padding:11px 18px;font-size:15px;margin:0}
+.tb{overflow-x:auto;margin:0 0 22px}table{width:100%;border-collapse:collapse;font-size:17px;background:#fff}th{text-align:left;background:#234a3a;color:#fff;padding:10px 14px}td{padding:12px 14px;border-bottom:1px solid #e4dbca;vertical-align:top}td:first-child{font-weight:700;min-width:9em}
+.qr{float:right;width:120px;margin:0 0 10px 20px}.qr svg{width:120px;height:120px;display:block}.step::after{content:"";display:block;clear:both}
+@media(max-width:600px){body{font-size:17px}.step{padding:22px 18px}main{padding:20px 14px 60px}.say{flex-direction:column;align-items:flex-start}.qr{display:none}table{font-size:16px}td,th{padding:10px 8px}td:first-child{min-width:0}.tb{overflow-wrap:anywhere}}
+@media print{nav,.cp,.btn{display:none}header{background:none;color:#000}.step{break-inside:avoid;border:0;padding:0}}</style>
+</head>
+<body>
+<header><div class="w"><a class="mark" href="./" target="_blank" rel="noopener"><span class="dot"></span><b>First Look</b><i>by</i><span class="d">damaged</span></a><h1>Setup guide</h1><p class="by">By Kyle Polanski, founder of damaged</p></div></header>
+<nav aria-label="Steps"><div class="w"><a href="#step1">1. Get Claude Pro</a><a href="#step2">2. Connect your apps</a><a href="#step3">3. Build it</a><a href="#step4">4. Practice claim</a><a href="#step5">5. Check it</a><a href="#fix">Fix or change something</a></div></nav>
+<main class="w">
+<p>First Look is one page you open every morning. It shows what needs doing today and where your money is, from your own email, calendar and till. Follow the five steps below, on a laptop or desktop computer. Set aside about 35 minutes, plus 15 more if you’re new to Claude.</p>
+<p><strong>You need Claude Pro, about $20 US a month.</strong> A free account runs out of room partway through the build.</p>
+<p><strong>Stuck, or something looks wrong?</strong> Ask Claude first, in the chat where you’re setting up First Look. Paste a screenshot and ask, “What do I click next?” Leave out passwords, sign-in codes and card numbers. Still stuck? Email the screenshot to <a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#105;&#110;&#102;&#111;&#64;&#100;&#97;&#109;&#97;&#103;&#101;&#100;&#99;&#108;&#97;&#105;&#109;&#115;&#46;&#99;&#111;&#109;">&#105;&#110;&#102;&#111;&#64;&#100;&#97;&#109;&#97;&#103;&#101;&#100;&#99;&#108;&#97;&#105;&#109;&#115;&#46;&#99;&#111;&#109;</a>, and Kyle will get you through it. Help is included for your first 30 days.</p>
+<section class="step"><h2 id="step1"><span class="n" aria-label="Step 1:">1</span><span>Get Claude Pro and turn on privacy</span></h2>
+<p><strong>New to Claude? (about 15 minutes)</strong> Have your phone nearby.</p>
+<ol>
+<li>Go to <a target="_blank" rel="noopener" href="https://claude.ai">claude.ai</a> and sign up with your email. Then open the email Claude sends you and click its link.</li>
+<li>Type in the code Claude texts to your phone.</li>
+<li>When you’re asked to choose a plan, choose <strong>Pro</strong>.</li>
+</ol>
+<p>During sign-up you’ll see <strong>“Help improve our AI models,”</strong> already switched on. Turn it off, so your chats aren’t used to train Claude.</p>
+<p><strong>Already use Claude? (1 minute)</strong> Check that you’re on Pro. Then open <strong>Settings</strong>, go to <strong>Privacy</strong>, turn off <strong>“Help improve our AI models”</strong> and leave it off.</p>
+<p>Anthropic says it does not train on data from connected apps like Gmail and Google Calendar. Your dashboard lives in your own account, so no one else sees your sales, emails or vendors, including the person who sold you First Look.</p>
+</section><section class="step"><h2 id="step2"><span class="n" aria-label="Step 2:">2</span><span>Connect your apps (10 minutes, once)</span></h2>
+<ol>
+<li>Sign in at claude.ai and open <a target="_blank" rel="noopener" href="https://claude.ai/customize/connectors">claude.ai/customize/connectors</a>. If the link doesn’t open, look in Claude’s side menu for <strong>Plugins</strong>.</li>
+<li>Click <strong>Discover</strong>, type <span class="kw">Gmail</span>, click it, then click <strong>Connect</strong>.</li>
+<li>Sign in with the email your vendors and reps write to, not a personal one. If Google shows tick boxes, tick them all. Then click <strong>Allow</strong> or <strong>Continue</strong>.</li>
+<li>Do the same for <strong>Google Calendar</strong>, if you keep appointments there, and for <strong>Square</strong> or <strong>Shopify</strong>, if that’s your till. Use the owner’s sign-in for the till, not a staff one.</li>
+<li>Check it worked. In a new chat, send: <span class="il"><span>What are the three newest emails in my inbox?</span><button type="button" class="cp" aria-label="Copy this">Copy</button></span> If Claude asks permission, choose <strong>Always allow</strong>. On Square or Shopify, also send: <span class="il"><span>What were my sales yesterday?</span><button type="button" class="cp" aria-label="Copy this">Copy</button></span> Both answers should match what you see yourself.</li>
+</ol>
+<p>The Google page is normal, and so is its wording about sending email. The dashboard only reads your email. Claude asks you first, every time, before it sends anything.</p>
+<p>Square’s page calls Claude “MCP Server.” That’s Claude. First Look only reads your sales and stock. It never changes anything in Square.</p>
+<p><strong>Use something else?</strong></p>
+<div class="tb"><table>
+<thead>
+<tr>
+<th>You use</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Outlook, Hotmail or Microsoft 365</td>
+<td>Connect <strong>Microsoft 365</strong> instead of Gmail. Personal accounts work too. It covers your inbox and your calendar.</td>
+</tr>
+<tr>
+<td>Any other email</td>
+<td>See <a href="#other-email">If your email isn’t Gmail, Outlook or Hotmail</a>.</td>
+</tr>
+<tr>
+<td>Lightspeed, Clover or another till</td>
+<td>Nothing to connect. In your till’s settings, turn on its daily sales summary email and send it to the email you just connected.</td>
+</tr>
+<tr>
+<td>Only a card machine</td>
+<td>Nothing to connect. Type each day’s sales total at the top of your dashboard.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Before you build, look in Junk (30 seconds).</strong> Open <strong>Spam</strong> (Gmail) or <strong>Junk Email</strong> (Outlook). If you see a real bill, order or customer, open it and click <strong>Not spam</strong> or <strong>Not junk</strong>, or Claude won’t see it. Leave anything that asks for a fee, a card number or a password. Deleted email is fine where it is. Claude looks there too, so don’t empty your trash before you build.</p>
+</section><section class="step"><h2 id="step3"><span class="n" aria-label="Step 3:">3</span><span>Build your dashboard</span></h2>
+<p>You’re going to give Claude one file and one sentence. Claude does the rest.</p>
+<ol>
+<li>
+<p>Click this button. If your browser asks whether to keep the file, choose <strong>Keep</strong>. <strong>Don’t open the file.</strong> Leave it in your Downloads folder.</p>
+<p><a class="btn" href="first-look-setup.html" download="First Look setup.html">Download the setup file</a></p>
+</li>
+<li>
+<p>Open a new chat in Claude. Click <strong>+</strong> in the message box and add <strong>First Look setup</strong> from your Downloads folder.</p>
+</li>
+<li>
+<p>Copy this sentence, paste it into the same chat and send it:</p>
+<div class="say"><p>Set up my First Look dashboard. The instructions are at the top of this file.</p><button type="button" class="cp" aria-label="Copy this">Copy</button></div>
+</li>
+</ol>
+<p><strong>What happens next</strong></p>
+<ul>
+<li>Claude asks 8 quick questions. Skip any you like. It fills in what it can from your apps, and you can add the rest later.</li>
+<li>When it asks permission to read an app, choose <strong>Always allow</strong>.</li>
+<li>When it’s finished, Claude gives you a link to your dashboard. <strong>Bookmark it</strong>, and name the chat <strong>“My dashboard”</strong>: point at it in the side menu, click the three dots, then Rename.</li>
+<li>If Claude offers to keep supplier emails out of Junk, say yes. It takes about 5 minutes, and you only do it once.</li>
+</ul>
+<p><strong>If Claude says you’ve reached your limit,</strong> nothing is lost. The first build is the biggest job. Wait until the limit resets (Claude tells you when), then send: <span class="il"><span>Carry on where you left off</span><button type="button" class="cp" aria-label="Copy this">Copy</button></span></p>
+</section><section class="step"><h2 id="step4"><span class="n" aria-label="Step 4:">4</span><span>File a practice claim while Claude builds (30 seconds)</span></h2>
+<div class="qr"><svg class="qrsvg" viewBox="0 0 33 33" shape-rendering="crispEdges" role="img" aria-label="QR code that opens the practice claim at try.damagedclaims.com"><rect width="33" height="33" fill="#fff"/><path d="M2,2h1v1h-1zM3,2h1v1h-1zM4,2h1v1h-1zM5,2h1v1h-1zM6,2h1v1h-1zM7,2h1v1h-1zM8,2h1v1h-1zM10,2h1v1h-1zM12,2h1v1h-1zM14,2h1v1h-1zM15,2h1v1h-1zM16,2h1v1h-1zM18,2h1v1h-1zM19,2h1v1h-1zM20,2h1v1h-1zM24,2h1v1h-1zM25,2h1v1h-1zM26,2h1v1h-1zM27,2h1v1h-1zM28,2h1v1h-1zM29,2h1v1h-1zM30,2h1v1h-1zM2,3h1v1h-1zM8,3h1v1h-1zM12,3h1v1h-1zM13,3h1v1h-1zM15,3h1v1h-1zM16,3h1v1h-1zM17,3h1v1h-1zM20,3h1v1h-1zM21,3h1v1h-1zM24,3h1v1h-1zM30,3h1v1h-1zM2,4h1v1h-1zM4,4h1v1h-1zM5,4h1v1h-1zM6,4h1v1h-1zM8,4h1v1h-1zM12,4h1v1h-1zM16,4h1v1h-1zM19,4h1v1h-1zM20,4h1v1h-1zM24,4h1v1h-1zM26,4h1v1h-1zM27,4h1v1h-1zM28,4h1v1h-1zM30,4h1v1h-1zM2,5h1v1h-1zM4,5h1v1h-1zM5,5h1v1h-1zM6,5h1v1h-1zM8,5h1v1h-1zM10,5h1v1h-1zM11,5h1v1h-1zM12,5h1v1h-1zM13,5h1v1h-1zM20,5h1v1h-1zM24,5h1v1h-1zM26,5h1v1h-1zM27,5h1v1h-1zM28,5h1v1h-1zM30,5h1v1h-1zM2,6h1v1h-1zM4,6h1v1h-1zM5,6h1v1h-1zM6,6h1v1h-1zM8,6h1v1h-1zM10,6h1v1h-1zM11,6h1v1h-1zM13,6h1v1h-1zM19,6h1v1h-1zM20,6h1v1h-1zM24,6h1v1h-1zM26,6h1v1h-1zM27,6h1v1h-1zM28,6h1v1h-1zM30,6h1v1h-1zM2,7h1v1h-1zM8,7h1v1h-1zM10,7h1v1h-1zM11,7h1v1h-1zM14,7h1v1h-1zM18,7h1v1h-1zM21,7h1v1h-1zM22,7h1v1h-1zM24,7h1v1h-1zM30,7h1v1h-1zM2,8h1v1h-1zM3,8h1v1h-1zM4,8h1v1h-1zM5,8h1v1h-1zM6,8h1v1h-1zM7,8h1v1h-1zM8,8h1v1h-1zM10,8h1v1h-1zM12,8h1v1h-1zM14,8h1v1h-1zM16,8h1v1h-1zM18,8h1v1h-1zM20,8h1v1h-1zM22,8h1v1h-1zM24,8h1v1h-1zM25,8h1v1h-1zM26,8h1v1h-1zM27,8h1v1h-1zM28,8h1v1h-1zM29,8h1v1h-1zM30,8h1v1h-1zM10,9h1v1h-1zM11,9h1v1h-1zM15,9h1v1h-1zM17,9h1v1h-1zM18,9h1v1h-1zM19,9h1v1h-1zM20,9h1v1h-1zM22,9h1v1h-1zM2,10h1v1h-1zM6,10h1v1h-1zM8,10h1v1h-1zM9,10h1v1h-1zM10,10h1v1h-1zM12,10h1v1h-1zM13,10h1v1h-1zM15,10h1v1h-1zM19,10h1v1h-1zM22,10h1v1h-1zM23,10h1v1h-1zM24,10h1v1h-1zM25,10h1v1h-1zM26,10h1v1h-1zM27,10h1v1h-1zM30,10h1v1h-1zM4,11h1v1h-1zM6,11h1v1h-1zM7,11h1v1h-1zM10,11h1v1h-1zM12,11h1v1h-1zM14,11h1v1h-1zM15,11h1v1h-1zM16,11h1v1h-1zM18,11h1v1h-1zM24,11h1v1h-1zM25,11h1v1h-1zM26,11h1v1h-1zM27,11h1v1h-1zM28,11h1v1h-1zM29,11h1v1h-1zM30,11h1v1h-1zM5,12h1v1h-1zM8,12h1v1h-1zM9,12h1v1h-1zM11,12h1v1h-1zM12,12h1v1h-1zM18,12h1v1h-1zM22,12h1v1h-1zM24,12h1v1h-1zM25,12h1v1h-1zM26,12h1v1h-1zM30,12h1v1h-1zM3,13h1v1h-1zM5,13h1v1h-1zM6,13h1v1h-1zM7,13h1v1h-1zM10,13h1v1h-1zM12,13h1v1h-1zM13,13h1v1h-1zM16,13h1v1h-1zM19,13h1v1h-1zM20,13h1v1h-1zM21,13h1v1h-1zM23,13h1v1h-1zM24,13h1v1h-1zM26,13h1v1h-1zM27,13h1v1h-1zM29,13h1v1h-1zM30,13h1v1h-1zM2,14h1v1h-1zM5,14h1v1h-1zM6,14h1v1h-1zM7,14h1v1h-1zM8,14h1v1h-1zM9,14h1v1h-1zM10,14h1v1h-1zM12,14h1v1h-1zM15,14h1v1h-1zM16,14h1v1h-1zM17,14h1v1h-1zM18,14h1v1h-1zM19,14h1v1h-1zM20,14h1v1h-1zM21,14h1v1h-1zM22,14h1v1h-1zM23,14h1v1h-1zM29,14h1v1h-1zM3,15h1v1h-1zM5,15h1v1h-1zM9,15h1v1h-1zM11,15h1v1h-1zM14,15h1v1h-1zM19,15h1v1h-1zM20,15h1v1h-1zM24,15h1v1h-1zM26,15h1v1h-1zM27,15h1v1h-1zM28,15h1v1h-1zM29,15h1v1h-1zM30,15h1v1h-1zM2,16h1v1h-1zM6,16h1v1h-1zM7,16h1v1h-1zM8,16h1v1h-1zM9,16h1v1h-1zM15,16h1v1h-1zM16,16h1v1h-1zM17,16h1v1h-1zM20,16h1v1h-1zM23,16h1v1h-1zM24,16h1v1h-1zM27,16h1v1h-1zM28,16h1v1h-1zM30,16h1v1h-1zM3,17h1v1h-1zM6,17h1v1h-1zM9,17h1v1h-1zM12,17h1v1h-1zM13,17h1v1h-1zM14,17h1v1h-1zM15,17h1v1h-1zM17,17h1v1h-1zM18,17h1v1h-1zM19,17h1v1h-1zM22,17h1v1h-1zM24,17h1v1h-1zM25,17h1v1h-1zM26,17h1v1h-1zM29,17h1v1h-1zM30,17h1v1h-1zM2,18h1v1h-1zM3,18h1v1h-1zM4,18h1v1h-1zM5,18h1v1h-1zM6,18h1v1h-1zM7,18h1v1h-1zM8,18h1v1h-1zM12,18h1v1h-1zM15,18h1v1h-1zM19,18h1v1h-1zM21,18h1v1h-1zM22,18h1v1h-1zM23,18h1v1h-1zM25,18h1v1h-1zM29,18h1v1h-1zM2,19h1v1h-1zM4,19h1v1h-1zM6,19h1v1h-1zM9,19h1v1h-1zM10,19h1v1h-1zM12,19h1v1h-1zM13,19h1v1h-1zM14,19h1v1h-1zM15,19h1v1h-1zM16,19h1v1h-1zM18,19h1v1h-1zM20,19h1v1h-1zM24,19h1v1h-1zM25,19h1v1h-1zM26,19h1v1h-1zM27,19h1v1h-1zM29,19h1v1h-1zM30,19h1v1h-1zM4,20h1v1h-1zM5,20h1v1h-1zM8,20h1v1h-1zM9,20h1v1h-1zM10,20h1v1h-1zM11,20h1v1h-1zM12,20h1v1h-1zM13,20h1v1h-1zM18,20h1v1h-1zM22,20h1v1h-1zM25,20h1v1h-1zM26,20h1v1h-1zM28,20h1v1h-1zM30,20h1v1h-1zM6,21h1v1h-1zM11,21h1v1h-1zM13,21h1v1h-1zM14,21h1v1h-1zM16,21h1v1h-1zM19,21h1v1h-1zM20,21h1v1h-1zM22,21h1v1h-1zM24,21h1v1h-1zM25,21h1v1h-1zM29,21h1v1h-1zM30,21h1v1h-1zM2,22h1v1h-1zM3,22h1v1h-1zM8,22h1v1h-1zM11,22h1v1h-1zM12,22h1v1h-1zM15,22h1v1h-1zM16,22h1v1h-1zM17,22h1v1h-1zM18,22h1v1h-1zM19,22h1v1h-1zM21,22h1v1h-1zM22,22h1v1h-1zM23,22h1v1h-1zM24,22h1v1h-1zM25,22h1v1h-1zM26,22h1v1h-1zM27,22h1v1h-1zM30,22h1v1h-1zM10,23h1v1h-1zM19,23h1v1h-1zM20,23h1v1h-1zM21,23h1v1h-1zM22,23h1v1h-1zM26,23h1v1h-1zM30,23h1v1h-1zM2,24h1v1h-1zM3,24h1v1h-1zM4,24h1v1h-1zM5,24h1v1h-1zM6,24h1v1h-1zM7,24h1v1h-1zM8,24h1v1h-1zM10,24h1v1h-1zM11,24h1v1h-1zM12,24h1v1h-1zM15,24h1v1h-1zM16,24h1v1h-1zM17,24h1v1h-1zM20,24h1v1h-1zM21,24h1v1h-1zM22,24h1v1h-1zM24,24h1v1h-1zM26,24h1v1h-1zM27,24h1v1h-1zM28,24h1v1h-1zM30,24h1v1h-1zM2,25h1v1h-1zM8,25h1v1h-1zM11,25h1v1h-1zM12,25h1v1h-1zM13,25h1v1h-1zM15,25h1v1h-1zM17,25h1v1h-1zM18,25h1v1h-1zM19,25h1v1h-1zM20,25h1v1h-1zM21,25h1v1h-1zM22,25h1v1h-1zM26,25h1v1h-1zM30,25h1v1h-1zM2,26h1v1h-1zM4,26h1v1h-1zM5,26h1v1h-1zM6,26h1v1h-1zM8,26h1v1h-1zM10,26h1v1h-1zM12,26h1v1h-1zM15,26h1v1h-1zM19,26h1v1h-1zM21,26h1v1h-1zM22,26h1v1h-1zM23,26h1v1h-1zM24,26h1v1h-1zM25,26h1v1h-1zM26,26h1v1h-1zM27,26h1v1h-1zM29,26h1v1h-1zM30,26h1v1h-1zM2,27h1v1h-1zM4,27h1v1h-1zM5,27h1v1h-1zM6,27h1v1h-1zM8,27h1v1h-1zM11,27h1v1h-1zM13,27h1v1h-1zM15,27h1v1h-1zM16,27h1v1h-1zM18,27h1v1h-1zM19,27h1v1h-1zM20,27h1v1h-1zM23,27h1v1h-1zM25,27h1v1h-1zM29,27h1v1h-1zM2,28h1v1h-1zM4,28h1v1h-1zM5,28h1v1h-1zM6,28h1v1h-1zM8,28h1v1h-1zM11,28h1v1h-1zM12,28h1v1h-1zM13,28h1v1h-1zM18,28h1v1h-1zM19,28h1v1h-1zM20,28h1v1h-1zM21,28h1v1h-1zM23,28h1v1h-1zM27,28h1v1h-1zM28,28h1v1h-1zM29,28h1v1h-1zM30,28h1v1h-1zM2,29h1v1h-1zM8,29h1v1h-1zM15,29h1v1h-1zM19,29h1v1h-1zM20,29h1v1h-1zM22,29h1v1h-1zM23,29h1v1h-1zM24,29h1v1h-1zM25,29h1v1h-1zM27,29h1v1h-1zM29,29h1v1h-1zM30,29h1v1h-1zM2,30h1v1h-1zM3,30h1v1h-1zM4,30h1v1h-1zM5,30h1v1h-1zM6,30h1v1h-1zM7,30h1v1h-1zM8,30h1v1h-1zM10,30h1v1h-1zM13,30h1v1h-1zM16,30h1v1h-1zM17,30h1v1h-1zM20,30h1v1h-1zM22,30h1v1h-1zM23,30h1v1h-1zM25,30h1v1h-1zM26,30h1v1h-1zM29,30h1v1h-1z" fill="#15231B"/></svg></div>
+<p>On your phone, scan this code or open <a target="_blank" rel="noopener" href="https://try.damagedclaims.com">try.damagedclaims.com</a>, and file one pretend claim. Nothing gets sent to a supplier. Skip the free trial button at the end. Your first year of damaged is included. <strong>Don’t skip this step.</strong> When something arrives broken, you’ll already know what to do.</p>
+</section><section class="step"><h2 id="step5"><span class="n" aria-label="Step 5:">5</span><span>Check it and make it a habit</span></h2>
+<ol>
+<li>Compare one bill, one order and yesterday’s sales with your real inbox and till. If something is wrong or missing, say so in the “My dashboard” chat and Claude will fix it.</li>
+<li>Make it open with your browser every morning. Copy your dashboard’s link, then:<ul>
+<li><strong>Chrome:</strong> three dots at the top right, <strong>Settings</strong>, <strong>On startup</strong>, <strong>Open a specific page or set of pages</strong>, <strong>Add a new page</strong>. Paste the link and click <strong>Add</strong>.</li>
+<li><strong>Edge:</strong> three dots at the top right, <strong>Settings</strong>, <strong>Start, home, and new tabs</strong>, <strong>Open these pages</strong>, <strong>Add a new page</strong>. Paste the link and click <strong>Add</strong>.</li>
+</ul>
+</li>
+</ol>
+<p>That’s it. Every morning, check Today, tick things off, and glance at Money and Stock. Leave the page open and it updates by itself at about 9am, 2pm and 7pm.</p>
+<p><strong>You’re done. Everything below is there if you need it.</strong></p>
+</section><section class="ref"><h2 id="fix">Changing something or fixing a problem</h2>
+<p>Send these in the “My dashboard” chat.</p>
+<div class="tb"><table>
+<thead>
+<tr>
+<th>When</th>
+<th>Send this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Every Monday (2 minutes)</td>
+<td>Look in Junk first and rescue any real bill, order or customer. Then send: <span class="il"><span>Check my dashboard against my inbox and till. What's missing, wrong or out of date? Fix it, then tell me what you changed.</span><button type="button" class="cp" aria-label="Copy this">Copy</button></span></td>
+</tr>
+<tr>
+<td>A paper invoice arrives</td>
+<td>A photo of it, with: <span class="il"><span>Add this bill to my dashboard.</span><button type="button" class="cp" aria-label="Copy this">Copy</button></span></td>
+</tr>
+<tr>
+<td>A card is empty</td>
+<td><span class="il"><span>Why is [card] empty?</span><button type="button" class="cp" aria-label="Copy this">Copy</button></span> Usually an app isn’t connected or the email isn’t in that inbox.</td>
+</tr>
+<tr>
+<td>Newsletters or junk show up</td>
+<td><span class="il"><span>Ignore emails from [sender].</span><button type="button" class="cp" aria-label="Copy this">Copy</button></span></td>
+</tr>
+<tr>
+<td>A rep or vendor is missing</td>
+<td><span class="il"><span>Also watch for emails from [name or email address].</span><button type="button" class="cp" aria-label="Copy this">Copy</button></span></td>
+</tr>
+<tr>
+<td>Dead stock looks wrong</td>
+<td><span class="il"><span>Dead stock should ignore [category]. Only count items over $___.</span><button type="button" class="cp" aria-label="Copy this">Copy</button></span></td>
+</tr>
+<tr>
+<td>Numbers don’t match the till</td>
+<td>A screenshot of the till report and the card.</td>
+</tr>
+<tr>
+<td>It doesn’t look like the sample</td>
+<td><span class="il"><span>Compare my dashboard with the setup file I attached and fix anything that's different.</span><button type="button" class="cp" aria-label="Copy this">Copy</button></span></td>
+</tr>
+<tr>
+<td>You want your own colours</td>
+<td><span class="il"><span>Restyle my dashboard in these colours: ...</span><button type="button" class="cp" aria-label="Copy this">Copy</button></span></td>
+</tr>
+<tr>
+<td>Anything else looks wrong</td>
+<td>A screenshot, and say what’s wrong. If Claude can’t fix it, email <a href="mailto:info@damagedclaims.com">info@damagedclaims.com</a>.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>If connecting goes wrong</strong></p>
+<ul>
+<li><strong>Wrong Google account:</strong> on the Connectors page, click Gmail, click <strong>Disconnect</strong>, then connect again and pick the right one.</li>
+<li><strong>Google says “Access blocked”:</strong> someone else manages your email, such as a head office or an IT person. Ask them to allow Claude, or use the <a href="#other-email">free Gmail method</a>.</li>
+<li><strong>An app isn’t in the list:</strong> check the spelling. If it still isn’t there, skip it. The dashboard works without it, and you can add it later.</li>
+<li><strong>A connector says “Reconnect” weeks later:</strong> click it and sign in again. Nothing is lost.</li>
+<li><strong>Claude asks permission every time:</strong> choose <strong>Always allow</strong> for that connector, if your settings offer it.</li>
+</ul>
+<p><strong>On another computer:</strong> sign in to claude.ai with the same account, click <strong>Artifacts</strong> in the left menu, and open First Look. Your apps, ticks and notes are already there. Look here too if you ever lose the link.</p>
+<p><strong>On an iPhone:</strong> open the dashboard’s link in Safari, tap <strong>Share</strong>, then <strong>Add to Home Screen</strong>.</p>
+</section><section class="ref"><h2 id="junk">Keep supplier emails out of Junk (once)</h2>
+<p>First Look reads your inbox. If a bill lands in Junk or Spam, First Look can miss it. Claude offers to set this up with you at the end of Step 3. If you’d rather do it yourself, here’s how.</p>
+<p><strong>Make your supplier list.</strong> Open a new Claude chat and send this:</p>
+<div class="say"><p>Look through my last 12 months of email. List the address of every supplier, rep and shipping company that sends me bills, order updates or delivery notices. Leave out newsletters and scams. Then give me the list on one line, with OR between addresses, 20 at most per line.</p><button type="button" class="cp" aria-label="Copy this">Copy</button></div>
+<p>Take off anyone you don’t know, and add anyone who’s missing.</p>
+<p><strong>If you use Gmail</strong></p>
+<ol>
+<li>Click the <strong>Show search options</strong> icon at the right end of the search bar.</li>
+<li>Next to <strong>From</strong>, paste one line of your list. Click <strong>Create filter</strong>.</li>
+<li>Tick <strong>Never send it to Spam</strong> and click <strong>Create filter</strong> again. Repeat for each line.</li>
+</ol>
+<p><strong>If you use Outlook</strong></p>
+<ol>
+<li>In a web browser, click <strong>Settings</strong>, then <strong>Mail</strong>, then <strong>Junk email</strong>.</li>
+<li>Under <strong>Safe senders and domains</strong>, click <strong>Add safe sender</strong>, type one address and click <strong>OK</strong>. Repeat for each address.</li>
+<li>Click <strong>Save</strong>.</li>
+</ol>
+<p>Never add a whole mail service, like gmail.com. That lets anyone through.</p>
+<p>If your email is forwarded to a Gmail made for First Look, check Junk in both places.</p>
+</section><section class="ref"><h2 id="other-email">If your email isn’t Gmail, Outlook or Hotmail</h2>
+<p><strong>Not sure which you have?</strong> The app you read email in doesn’t tell you. Try these in order:</p>
+<ol>
+<li>Your address ends in @gmail.com: it’s Gmail. If it ends in @hotmail.com or @outlook.com, connect Microsoft 365.</li>
+<li>You have a business address, like you@yourshop.com: sign in with it at mail.google.com. If your inbox opens, it’s Gmail.</li>
+<li>If not, try outlook.office.com. If your inbox opens, it’s Microsoft 365.</li>
+<li>If neither opens, your email is with someone else.</li>
+</ol>
+<p><strong>With someone else</strong> (Shaw, Telus, GoDaddy or Yahoo, for example):</p>
+<ol>
+<li>Create a free Gmail account just for the dashboard, for example yourshopname.dashboard@gmail.com.</li>
+<li>In your normal email’s settings, forward all your email to that Gmail. If you can’t find the setting, send the question below to Claude.</li>
+<li>Connect that Gmail in Step 2. You keep using your normal email as always.</li>
+</ol>
+<div class="say"><p>How do I forward all my email from [who your email is with, e.g. Telus] to [your new Gmail address]? Walk me through it one step at a time.</p><button type="button" class="cp" aria-label="Copy this">Copy</button></div>
+<p>With forwarded email, type the questions you ask vendors into Vendor follow-ups yourself. The dashboard keeps track of them from there.</p>
+<p><strong>Rather not connect email at all?</strong> Tell Claude when it offers. You type in follow-ups, deals, orders and bills yourself, and the shipping banner won’t appear.</p>
+</section><section class="ref"><h2 id="cards">What’s on your dashboard</h2>
+<div class="tb"><table>
+<thead>
+<tr>
+<th>Card</th>
+<th>What it shows</th>
+<th>Fills in from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Headline and tiles</td>
+<td>Today’s sales against last year, number of sales, and the month so far. Before your first sale of the day, it shows yesterday.</td>
+<td>Till</td>
+</tr>
+<tr>
+<td>Order on its way</td>
+<td>A reminder to open damaged and snap the delivery before it leaves the box. It appears only when an email says an order has shipped.</td>
+<td>Email</td>
+</tr>
+<tr>
+<td>This week</td>
+<td>Seven days of deliveries, deadlines, bills, pickups, appointments and reps who asked to visit. Click “See the month” to plan further ahead, up to 12 months. What you add here also goes into Google Calendar, if it’s connected.</td>
+<td>Everything</td>
+</tr>
+<tr>
+<td>To do</td>
+<td>Dates you can’t miss, jobs to get done (including ones that repeat), and customers and reps waiting for an answer, each with a button to open the email. The most urgent come first.</td>
+<td>You, email</td>
+</tr>
+<tr>
+<td>Vendor follow-ups</td>
+<td>Questions you asked a vendor or rep that haven’t been answered, with the days waiting. Replies move to the top. After 5 days, a Follow up button opens an email for you to check and send.</td>
+<td>Email</td>
+</tr>
+<tr>
+<td>Rep deals ending soon</td>
+<td>Free freight, show specials and prebook cut-offs.</td>
+<td>Email</td>
+</tr>
+<tr>
+<td>Good to know</td>
+<td>Useful emails that fit no other card, such as a supplier being away, and any email Claude isn’t sure about. Hidden when there’s nothing to show.</td>
+<td>Email</td>
+</tr>
+<tr>
+<td>Daily sales, Sales by the hour, Month so far</td>
+<td>How you’re doing against last year and a normal day.</td>
+<td>Till</td>
+</tr>
+<tr>
+<td>Top sellers</td>
+<td>Your 12 best sellers from the last 7 days.</td>
+<td>Till</td>
+</tr>
+<tr>
+<td>Reorder now</td>
+<td>Items that are sold out or have under 3 weeks left, each with an Order button.</td>
+<td>Till</td>
+</tr>
+<tr>
+<td>Holds and special orders</td>
+<td>What’s on hold or on order for customers, with a Reply button if they emailed.</td>
+<td>You, email</td>
+</tr>
+<tr>
+<td>Orders on the way</td>
+<td>Orders by ship date, marked ORDERED or SHIPPED. Tick one when the boxes come in.</td>
+<td>Email</td>
+</tr>
+<tr>
+<td>Bills coming due</td>
+<td>Vendor invoices with amounts and due dates.</td>
+<td>Email</td>
+</tr>
+<tr>
+<td>Open-to-buy</td>
+<td>What you’ve ordered for each month against your buying budget.</td>
+<td>You, email</td>
+</tr>
+<tr>
+<td>Dead stock</td>
+<td>Items with no sale in 90+ days, at cost.</td>
+<td>Till</td>
+</tr>
+<tr>
+<td>Vendors and reps</td>
+<td>Everyone you buy from, with Order and Email rep buttons.</td>
+<td>Email</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Good to know</strong></p>
+<ul>
+<li>Live sales and stock come only from Square or Shopify. Other tills update once a day from their email.</li>
+<li>Top sellers, Reorder now and Dead stock need a till that rings up each item and keeps stock counts, not just “giftware $24”. Without one, those cards stay hidden. Pick each item from your till’s item list when you ring it up. If you type in amounts instead, those cards stay empty.</li>
+<li>Items stay until you tick them off, even if you delete the email. Deals and notices leave when their date passes. You can add, edit, tick off or delete anything on a list. Your changes are saved to your Claude account.</li>
+<li>The dashboard reminds you about damaged and links to it. It never lists claims, adds up money owed or writes claim emails. That’s damaged’s job.</li>
+</ul></section>
+</main>
+<script>document.addEventListener('click',function(e){var b=e.target.closest('.cp');if(!b)return;var s=b.previousElementSibling.textContent.trim();function ok(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1800)}function old(){var t=document.createElement('textarea');t.value=s;document.body.appendChild(t);t.select();try{if(document.execCommand('copy'))ok()}catch(x){}t.remove()}if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(s).then(ok,old);else old()})</script>
+</body>
+</html>
