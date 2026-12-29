@@ -23,6 +23,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system
 .tint-today .sect,.tint-money .sect{font-size:15px;color:var(--ink)}
 .tint-today .card,.tint-money .card,.tint-money .chartcard{background:var(--bg)}
 .sample{font-size:13px;color:var(--soft);margin:0 0 10px}
+.tickline{display:flex;width:fit-content;max-width:100%;align-items:center;gap:8px;margin:6px 0 12px;padding:6px 12px;border-radius:8px;background:#f6e3ae;color:#3a2f10;font-size:14px;font-weight:600;line-height:1.35}.tickline svg{width:16px;height:16px;flex:none}.tickline[hidden]{display:none}
 .updline{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700;color:var(--ever);margin:0 0 4px}.updline svg{width:18px;height:18px;flex:none;color:var(--good)}
 .top{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
 h1{font-size:clamp(30px,4.4vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:800}
@@ -310,6 +311,7 @@ window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimation
     <p class="kicker">Sunday, January 10 · 2:40 pm <span class="pill">5 weeks to Valentine’s Day</span></p>
   </div>
   <p class="updline"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10a6 6 0 1 1-1.8-4.3M16 3v3.5h-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Everything below updates by itself from your email, calendar and till.</p>
+  <p class="tickline" id="tickline"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6.5 10.2l2.4 2.4 4.6-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Done with something? Tick it off and it’s gone tomorrow. Deleting the email won’t remove it.</p>
   <p class="sample">Sample dashboard with made-up numbers for a gift shop called Juniper &amp; Co. <button type="button" class="resetl" id="resetdemo">Reset the sample</button></p>
   <div class="top">
     <div class="headcard">
@@ -732,6 +734,8 @@ document.getElementById('vadd').addEventListener('submit',e=>{e.preventDefault()
  VL.push({n,b:document.getElementById('va-b').value.trim(),r,e:x,s:st,l:''});vSave();['va-n','va-b','va-r','va-e','va-s'].forEach(i=>document.getElementById(i).value='');document.getElementById('vadd').hidden=true;document.getElementById('vaddt').hidden=false;drawV();toast(`${esc(n)} added.`);});
 drawV();
 document.getElementById('vaddt').addEventListener('click',()=>{const f=document.getElementById('vadd');f.hidden=false;document.getElementById('vaddt').hidden=true;document.getElementById('va-n').focus();});
+/* the tick tip shows for the first week, then leaves */
+try{const K='firstlook-tip',d=new Date();d.setHours(0,0,0,0);const t=+localStorage.getItem(K)||+d;localStorage.setItem(K,t);if(d-t>=6.9*864e5)document.getElementById('tickline').hidden=true}catch(e){}
 document.getElementById('resetdemo').addEventListener('click',()=>{try{[LKEY,WKEY,OKEY,LATERKEY,VKEY,SKIPKEY].forEach(k=>localStorage.removeItem(k))}catch(e){}location.reload();});
 const sellers=[['Cedar and sage candle, 250 ml',38],['Felt heart garland, red',31],['2027 wall calendar, botanical',24],['Wool mittens, grey, M',19],['Gift card, $50',17],['Hot cocoa gift tin, 3 pack',15],['Pine soap bar, 100 g',13],['Linen tea towel, plaid',11],['Oatmeal wool throw',9],['Stoneware mug, 12 oz',8],['Kraft wrapping roll',7],['Mercury glass tea light',6]];
 const top=sellers[0][1];
